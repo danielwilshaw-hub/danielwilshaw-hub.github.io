@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed AI systems — Daniel Wilshaw</title>
+<meta name="description" content="Case study: three governed AI systems — human authority gates, fail-visible continuity, and envelope-verified agent dispatch — as sanitised public-safe demonstrations.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Daniel Wilshaw <span>Deployment strategist &middot; capability delivery</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Case studies</a></li>
+        <li><a href="../capabilities.html">Capabilities</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="eyebrow">Case study 3</p>
+    <h1>Governed AI systems I design and run</h1>
+    <p class="lede">I build and personally operate AI systems that support my own decisions.
+      Three of them exist as sanitised public-safe demonstrations: a human-gated decision-support
+      desk, a fail-visible continuity engine, and an envelope-verified dispatch governor.</p>
+
+    <div class="panel">
+      <h2>Read this first — honest framing</h2>
+      <p>These are <strong>personal systems</strong>, built and run by me for my own work. They
+        are not a client engagement and I make no organisational claim about them.</p>
+      <p>The public repositories described below run on <strong>synthetic data</strong>. They
+        are sanitised rebuilds that demonstrate the design patterns; the systems I actually
+        rely on day to day stay <strong>private</strong> and are not published. Nothing here
+        carries real operational, financial or account data.</p>
+      <p>The repositories are shared with a named reviewer on request rather than published
+        openly. See <a href="../contact.html">contact</a>.</p>
+    </div>
+
+    <h2>Why I build these at all</h2>
+    <p>The interesting problem in agentic AI is not capability. It is accountability: who
+      decided, on what evidence, with what authority, and how would you know if the system
+      quietly stopped working. Every one of these three systems is an answer to a version of
+      that question, and each one exists because I hit the problem in my own use, not because
+      it made a good demonstration.</p>
+
+    <h2>1. governed-trading-desk — human authority gates</h2>
+    <p><strong>Problem.</strong> A decision-support system that can analyse well will eventually
+      be trusted to act. That is the moment the accountability disappears.</p>
+    <p><strong>Design.</strong> The system may propose and it may rehearse. It may never
+      execute. A proposal is risk-signed, then presented at a hard authority gate that only a
+      human can pass; a drill mode rehearses the full sequence including a verified cancel, so
+      the gate itself is tested rather than assumed. Every decision, including every refusal,
+      lands in an auditable log.</p>
+    <p><strong>Public-safe form.</strong> Synthetic instrument data, paper mode only, no broker
+      connectivity, no account identifiers of any kind.</p>
+    <p><strong>What it demonstrates.</strong> That you can get real leverage from an AI system
+      while keeping the consequential decision unambiguously with a named person — and prove
+      it after the fact.</p>
+
+    <h2>2. continuity-engine — fail-visible continuity</h2>
+    <p><strong>Problem.</strong> AI-assisted work runs on context. Context goes stale silently,
+      and a confidently wrong answer built on yesterday's picture is worse than no answer.</p>
+    <p><strong>Design.</strong> Multiple intake lanes feed freshness and health gates, which
+      produce a short derived snapshot — deliberately capped so it stays readable. If the
+      snapshot is missing or old, the system says so loudly and the consumer is required to
+      carry the warning forward. It never presents a stale bundle as current. Failures are
+      visible by construction rather than by monitoring.</p>
+    <p><strong>Public-safe form.</strong> Synthetic lane data; no personal, employer or
+      operational content.</p>
+    <p><strong>What it demonstrates.</strong> Reliability engineering applied to AI operations:
+      designing so that the failure mode is a visible warning rather than a silent wrong
+      answer.</p>
+
+    <h2>3. dispatch-governor — envelope-verified agent dispatch</h2>
+    <p><strong>Problem.</strong> Once several agents work in parallel, you get two failure
+      modes: competing sources of truth about what the work is, and results you cannot verify
+      came from the task you asked for.</p>
+    <p><strong>Design.</strong> One task authority store, and one only. Every agent return
+      arrives as a verified envelope — task and run identifiers, input and output hashes, the
+      checks that were run with their results, and an explicit verdict. Nothing is accepted
+      into the record automatically: results land as <em>needs review</em> and a human closes
+      them.</p>
+    <p><strong>Public-safe form.</strong> Synthetic tasks and synthetic agent returns.</p>
+    <p><strong>What it demonstrates.</strong> Accountability and human judgement preserved in a
+      multi-agent system, without giving up the throughput that made it worth building.</p>
+
+    <h2>The through-line</h2>
+    <p>The same discipline runs through all three, and it is the same one I bring to capability
+      delivery: be explicit about who holds the authority, make failure visible rather than
+      silent, keep an auditable record of what was decided and why, and never let a system's
+      fluency substitute for a person's judgement.</p>
+
+    <div class="panel">
+      <h2>My contribution versus the organisation's</h2>
+      <p><strong>Mine:</strong> all of it — the problem framing, the design, the code, the tests
+        and the operation. These are my own systems, built in my own time, for my own use.</p>
+      <p><strong>No organisational claim:</strong> no employer, client or partner is involved in
+        this work, none of it uses any organisation's data, and nothing about it should be read
+        as a claim of production software engineering. I build practical tools well; I am a
+        deployment strategist who codes, not a software engineer.</p>
+    </div>
+
+    <p><a href="advising-national-level-decisions.html">Previous case study</a> &middot;
+       <a href="index.html">All case studies</a> &middot;
+       <a href="../capabilities.html">Capabilities</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Daniel Wilshaw &middot; deployment strategy and capability delivery.</p>
+    <p>This site uses no analytics, no trackers, no cookies and no third-party embeds. It works offline.</p>
+  </div>
+</footer>
+</body>
+</html>

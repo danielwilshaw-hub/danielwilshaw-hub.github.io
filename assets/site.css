@@ -1,0 +1,191 @@
+/* Daniel Wilshaw — professional portfolio
+   One stylesheet. No external fonts, no CDN, no trackers. Works offline. */
+
+:root {
+  --ink: #16202b;
+  --ink-soft: #4a5866;
+  --line: #d6dde4;
+  --bg: #ffffff;
+  --bg-soft: #f4f6f8;
+  --accent: #1f4e79;
+  --accent-soft: #eaf1f7;
+  --max: 60rem;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6ebf0;
+    --ink-soft: #a8b4c0;
+    --line: #2d3945;
+    --bg: #131a21;
+    --bg-soft: #1b242d;
+    --accent: #8fbde4;
+    --accent-soft: #1f2c38;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+a { color: var(--accent); }
+a:focus-visible,
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header and navigation */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-soft); }
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a { text-decoration: none; font-size: 0.95rem; }
+.site-nav a:hover { text-decoration: underline; }
+.site-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+
+/* Main */
+main { padding: 2.5rem 0 3rem; }
+
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.2; margin: 0 0 0.75rem; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); line-height: 1.25; margin: 2.25rem 0 0.6rem; }
+h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg-soft);
+  margin: 0;
+}
+.card h2, .card h3 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.panel {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 1rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.5rem 0;
+}
+.panel h2, .panel h3 { margin-top: 0; }
+.panel p:last-child { margin-bottom: 0; }
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+dl.facts { margin: 1.25rem 0; }
+dl.facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+dl.facts dt { font-weight: 700; flex: 0 0 12rem; }
+dl.facts dd { margin: 0; flex: 1 1 16rem; color: var(--ink-soft); }
+
+.linklist { list-style: none; padding: 0; }
+.linklist li { margin-bottom: 0.9rem; }
+
+.disabled-link {
+  display: inline-block;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+  background: transparent;
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: not-allowed;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.site-footer p { margin: 0 0 0.35rem; }
+.site-footer p:last-child { margin-bottom: 0; }
+
+@media (max-width: 34rem) {
+  dl.facts dt { flex: 1 1 100%; }
+  .site-header .wrap { flex-direction: column; align-items: flex-start; }
+}
